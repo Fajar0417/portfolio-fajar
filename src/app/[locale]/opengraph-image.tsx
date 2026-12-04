@@ -212,7 +212,15 @@ export default async function Image({
               }}
             >
               <div>Fajar</div>
-              <div>Ferdiansyah<span style={{ color: "#C8A45D" }}>.</span></div>
+             <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+  }}
+>
+  Ferdiansyah
+  <span style={{ color: "#C8A45D" }}>.</span>
+</div>
             </div>
 
             {/* ROLE */}
