@@ -100,18 +100,19 @@ export default async function Image({
               CREATING DIGITAL EXPERIENCES
             </div>
 
-            <div
-              style={{
-                fontSize: 55,
-                fontWeight: 700,
-                lineHeight: 1.15,
-                color: "#F5E8C8",
-              }}
-            >
-              Fajar
-              <br />
-              Ferdiansyah
-            </div>
+           <div
+  style={{
+    display: "flex",
+    flexDirection: "column",
+    fontSize: 55,
+    fontWeight: 700,
+    lineHeight: 1.15,
+    color: "#F5E8C8",
+  }}
+>
+  <div>Fajar</div>
+  <div>Ferdiansyah</div>
+</div>
 
             <div
               style={{
