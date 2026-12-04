@@ -21,6 +21,7 @@ import {
 
 import { ContactCard } from "@/components/sections/contact-card";
 import { socialLinks, linkItems } from "@/data/links";
+import { DownloadCvButton } from "@/components/shared/download-cv-button";
 
 const socialIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   github: GithubIcon,
@@ -80,6 +81,7 @@ export function LinkPage() {
                 </a>
               );
             })}
+                       <DownloadCvButton />
           </div>
         </div>
       </div>
@@ -111,6 +113,7 @@ export function LinkPage() {
                   {item.id ? t(`items.${item.id}.description`) : ""}
                 </p>
               </div>
+   
 
               <ExternalLink className="size-5 text-muted-foreground transition group-hover:text-yellow-500" />
             </a>

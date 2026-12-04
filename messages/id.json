@@ -40,7 +40,8 @@
     "workMode": "Terbuka untuk Onsite, Hybrid, maupun Remote",
     "paragraph1": "Saya adalah seorang <strong>Full Stack Web Developer</strong> yang berfokus pada pengembangan website modern, cepat, dan responsif. Saya memiliki ketertarikan besar dalam membangun aplikasi yang tidak hanya memiliki tampilan menarik, tetapi juga memiliki performa yang optimal dan mudah dikembangkan.",
     "paragraph2": "Saat ini saya banyak menggunakan teknologi seperti <strong>Next.js</strong>, <strong>Laravel</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong>, dan <strong>MySQL</strong>. Saya juga senang mempelajari teknologi baru untuk terus meningkatkan kualitas solusi yang saya bangun.",
-    "paragraph3": "Bagi saya, menulis kode bukan sekadar membuat aplikasi berjalan, tetapi juga menciptakan pengalaman pengguna yang nyaman, menjaga kualitas kode agar mudah dipelihara, dan menghasilkan produk yang benar-benar memberikan manfaat bagi penggunanya."
+    "paragraph3": "Bagi saya, menulis kode bukan sekadar membuat aplikasi berjalan, tetapi juga menciptakan pengalaman pengguna yang nyaman, menjaga kualitas kode agar mudah dipelihara, dan menghasilkan produk yang benar-benar memberikan manfaat bagi penggunanya.",
+    "downloadCv": "Unduh CV"
   },
   "skills": {
     "title": "Keahlian",

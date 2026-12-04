@@ -21,6 +21,42 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
+  id: "permadani-figma-zero-to-hero",
+  title: "Webinar Figma from Zero to Hero: Merancang Design Visual Profesional dengan Figma",
+  issuer: "Permadani Sunan Kalijaga",
+  credentialId: "076/WEB-KD/PSR/XI/2026",
+  image: "/images/achievements/sertifikat9.png",
+  type: "Kursus",
+  categories: ["Course"],
+  issueDate: "November 2026",
+  description:
+    "Sertifikat apresiasi sebagai peserta Webinar Design Grafis yang diselenggarakan oleh Departemen Komunikasi Digital Permadani Sunan Kalijaga (UIN Sunan Kalijaga Yogyakarta), dengan materi merancang desain visual profesional menggunakan Figma dari dasar.",
+},
+{
+  id: "himasi-ubsi-uiux-design",
+  title: "Kelas HIMASI UI/UX Design: Dasar-Dasar Desain UI/UX dengan Figma, dari Ide hingga Prototype",
+  issuer: "HIMASI UBSI Kampus Kota Tasikmalaya",
+  credentialId: "",
+  image: "/images/achievements/sertifikat10.png",
+  type: "Kursus",
+  categories: ["Course"],
+  issueDate: "Oktober 2026",
+  description:
+    "Sertifikat penyelesaian Kelas HIMASI UI/UX Design yang diselenggarakan oleh HIMASI UBSI Kampus Kota Tasikmalaya, mencakup dasar-dasar desain UI/UX dengan Figma dari ide hingga prototype, serta menerjemahkan desain ke kode HTML dan CSS.",
+},
+//    {
+//   id: "dicoding-dasar-pemrograman-javascript",
+//   title: "Belajar Dasar Pemrograman JavaScript",
+//   issuer: "Dicoding Indonesia",
+//   credentialId: "JMZVL20GQXN9",
+//   image: "/images/achievements/sertifikat8.png",
+//   type: "Kursus",
+//   categories: ["Backend", "Frontend"],
+//   issueDate: "Agustus 2026",
+//   description:
+//     "Sertifikat kompetensi kelulusan dari Dicoding Indonesia setelah menyelesaikan kelas Belajar Dasar Pemrograman JavaScript. Membahas fundamental JavaScript mulai dari runtime environment, sintaksis & variabel, pengolahan fungsi & struktur data (Object, Array, Map, Set, Spread/Rest operator), pengatur alur & error handling, modularisasi ESM, paradigma Object-Oriented Programming (OOP) & Functional Programming (FP), pengelolaan Asynchronous Process (Callback, Promise, Async/Await), hingga Code Quality & testing menggunakan Node.js dan Bun.",
+// },
+  {
   id: "dicoding-dasar-pemrograman-javascript",
   title: "Belajar Dasar Pemrograman JavaScript",
   issuer: "Dicoding Indonesia",

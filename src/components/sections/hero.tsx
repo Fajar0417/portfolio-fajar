@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { MapPin, Building2 } from "lucide-react";
+import { DownloadCvButton } from "@/components/shared/download-cv-button";
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -32,6 +33,7 @@ export function Hero() {
           <p>{t.rich("paragraph2", { strong: (chunks) => <strong>{chunks}</strong> })}</p>
           <p>{t.rich("paragraph3", { strong: (chunks) => <strong>{chunks}</strong> })}</p>
         </div>
+         <DownloadCvButton />
       </div>
     </section>
   );

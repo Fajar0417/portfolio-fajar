@@ -40,7 +40,8 @@
     "workMode": "Open to Onsite, Hybrid, or Remote work",
     "paragraph1": "I am a <strong>Full Stack Web Developer</strong> focused on building modern, fast, and responsive websites. I have a strong interest in creating applications that are not only visually appealing but also have optimal performance and are easy to maintain.",
     "paragraph2": "I currently work with technologies such as <strong>Next.js</strong>, <strong>Laravel</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong>, and <strong>MySQL</strong>. I also enjoy learning new technologies to keep improving the quality of the solutions I build.",
-    "paragraph3": "For me, writing code isn't just about making an application run — it's about creating a comfortable user experience, keeping the codebase maintainable, and delivering a product that genuinely benefits its users."
+    "paragraph3": "For me, writing code isn't just about making an application run — it's about creating a comfortable user experience, keeping the codebase maintainable, and delivering a product that genuinely benefits its users.",
+    "downloadCv": "Download CV"
   },
   "skills": {
     "title": "Skills",

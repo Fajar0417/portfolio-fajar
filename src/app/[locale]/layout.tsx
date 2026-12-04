@@ -33,10 +33,49 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Fajar Ferdiansyah",
-  description: "Portfolio",
-};
+const baseUrl = "https://fajarportfolio.my.id";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  const description =
+    locale === "en"
+      ? "Portfolio of Fajar Ferdiansyah, a Full Stack Web Developer from Ciamis, Indonesia, working with Next.js, Laravel, TypeScript, and Tailwind CSS."
+      : "Portofolio Fajar Ferdiansyah, Full Stack Web Developer asal Ciamis, Indonesia, dengan keahlian Next.js, Laravel, TypeScript, dan Tailwind CSS.";
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: "Fajar Ferdiansyah | Full Stack Web Developer",
+      template: "%s | Fajar Ferdiansyah",
+    },
+    description,
+    keywords: [
+      "Fajar Ferdiansyah",
+      "Fajar Portfolio",
+      "Full Stack Web Developer",
+      "Web Developer Ciamis",
+      "Next.js",
+      "Laravel",
+    ],
+    openGraph: {
+      title: "Fajar Ferdiansyah | Full Stack Web Developer",
+      description,
+      url: `${baseUrl}/${locale}`,
+      siteName: "Fajar Ferdiansyah",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Fajar Ferdiansyah | Full Stack Web Developer",
+      description,
+    },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
