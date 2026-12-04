@@ -43,12 +43,13 @@ const geistMono = Geist_Mono({
 
 const baseUrl = "https://www.fajarportfolio.my.id";
 
-const websiteTitle = "Fajar Ferdiansyah | Full Stack Web Developer";
+const websiteTitle =
+  "Fajar Ferdiansyah | Full Stack Web Developer";
 
 const getDescription = (locale: string) => {
   return locale === "en"
-    ? "Portfolio of Fajar Ferdiansyah, a Full Stack Web Developer from Ciamis, Indonesia. Exploring modern web development with Next.js, Laravel, TypeScript, and Tailwind CSS."
-    : "Portofolio Fajar Ferdiansyah, Full Stack Web Developer asal Ciamis, Indonesia. Mengembangkan website dan aplikasi modern menggunakan Next.js, Laravel, TypeScript, dan Tailwind CSS.";
+    ? "Discover the portfolio of Fajar Ferdiansyah, a Full Stack Web Developer from Ciamis, Indonesia. Explore web development projects, skills, experience, and modern digital solutions using Next.js, Laravel, TypeScript, and Tailwind CSS."
+    : "Kenali Fajar Ferdiansyah, Full Stack Web Developer dari Ciamis, Indonesia. Jelajahi portofolio, proyek website, keahlian, dan pengalaman dalam membangun solusi digital menggunakan Next.js, Laravel, TypeScript, dan Tailwind CSS.";
 };
 
 // ========================================
@@ -62,17 +63,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
+  const isEnglish = locale === "en";
   const description = getDescription(locale);
 
   const ogImage = `${baseUrl}/${locale}/opengraph-image`;
-
-  const title = websiteTitle;
 
   return {
     metadataBase: new URL(baseUrl),
 
     title: {
-      default: title,
+      default: websiteTitle,
       template: "%s | Fajar Ferdiansyah",
     },
 
@@ -88,33 +88,40 @@ export async function generateMetadata({
     ],
 
     creator: "Fajar Ferdiansyah",
-
     publisher: "Fajar Ferdiansyah",
 
     keywords: [
       "Fajar Ferdiansyah",
+      "Fajar Ferdiansyah Portfolio",
       "Fajar Portfolio",
       "Full Stack Web Developer",
+      "Full Stack Web Developer Indonesia",
       "Web Developer Ciamis",
       "Frontend Developer",
       "Backend Developer",
       "Next.js Developer",
+      "React Developer",
       "Laravel Developer",
-      "TypeScript",
+      "TypeScript Developer",
+      "JavaScript Developer",
+      "Python Developer",
       "Tailwind CSS",
     ],
 
     alternates: {
       canonical: `/${locale}`,
+
       languages: {
         id: "/id",
         en: "/en",
+        "x-default": "/id",
       },
     },
 
     robots: {
       index: true,
       follow: true,
+
       googleBot: {
         index: true,
         follow: true,
@@ -125,11 +132,12 @@ export async function generateMetadata({
     },
 
     openGraph: {
-      title,
+      title: websiteTitle,
       description,
       url: `${baseUrl}/${locale}`,
       siteName: "Fajar Portfolio",
-      locale: locale === "en" ? "en_US" : "id_ID",
+      locale: isEnglish ? "en_US" : "id_ID",
+      alternateLocale: isEnglish ? ["id_ID"] : ["en_US"],
       type: "website",
 
       images: [
@@ -145,10 +153,9 @@ export async function generateMetadata({
 
     twitter: {
       card: "summary_large_image",
-      title,
+      title: websiteTitle,
       description,
       images: [ogImage],
-      creator: "@Zars0417",
     },
   };
 }
@@ -180,6 +187,67 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  const isEnglish = locale === "en";
+
+  // ========================================
+  // STRUCTURED DATA (JSON-LD)
+  // ========================================
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${baseUrl}/#person`,
+
+        name: "Fajar Ferdiansyah",
+
+        url: `${baseUrl}/id`,
+
+        jobTitle: "Full Stack Web Developer",
+
+        description: isEnglish
+          ? "Full Stack Web Developer from Ciamis, Indonesia, specializing in modern web development."
+          : "Full Stack Web Developer dari Ciamis, Indonesia, yang berfokus pada pengembangan website dan aplikasi modern.",
+
+        knowsAbout: [
+          "Web Development",
+          "Frontend Development",
+          "Backend Development",
+          "Next.js",
+          "React",
+          "Laravel",
+          "TypeScript",
+          "JavaScript",
+          "Python",
+          "Tailwind CSS",
+        ],
+      },
+
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+
+        url: baseUrl,
+
+        name: "Fajar Portfolio",
+
+        alternateName: "Fajar Ferdiansyah Portfolio",
+
+        description: isEnglish
+          ? "Official portfolio website of Fajar Ferdiansyah."
+          : "Website portofolio resmi Fajar Ferdiansyah.",
+
+        inLanguage: ["id-ID", "en-US"],
+
+        author: {
+          "@id": `${baseUrl}/#person`,
+        },
+      },
+    ],
+  };
+
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
@@ -191,6 +259,14 @@ export default async function LocaleLayout({
           font-sans antialiased
         `}
       >
+        {/* STRUCTURED DATA */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <SessionProvider>
           <NextIntlClientProvider>
             <ThemeProvider
