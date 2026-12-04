@@ -15,14 +15,15 @@ export default async function Image({
 }) {
   const { locale } = await params;
 
-  const tagline = "CREATING DIGITAL EXPERIENCES";
-
   const description =
     locale === "en"
       ? "Building modern websites and applications with creativity and technology."
       : "Membangun website dan aplikasi modern dengan kreativitas dan teknologi.";
 
   const techs = ["Next.js", "Laravel", "TypeScript", "Tailwind CSS"];
+
+  const photoUrl =
+    "https://www.fajarportfolio.my.id/fajar-profile.jpg";
 
   return new ImageResponse(
     (
@@ -31,37 +32,40 @@ export default async function Image({
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "65px 75px",
-          color: "#F5E8C8",
+          flexDirection: "row",
           backgroundColor: "#0B0907",
           backgroundImage:
-            "radial-gradient(ellipse at 85% 15%, #382817 0%, #0B0907 65%)",
+            "linear-gradient(115deg, #0B0907 55%, #241B0C 100%)",
+          color: "#F5E8C8",
+          position: "relative",
         }}
       >
-        {/* Header */}
+        {/* LEFT CONTENT */}
         <div
           style={{
+            width: "65%",
+            height: "100%",
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
             justifyContent: "space-between",
+            padding: "58px 35px 48px 65px",
           }}
         >
+          {/* BRAND */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 14,
-              fontSize: 25,
+              gap: 12,
+              fontSize: 20,
               color: "#D6AD55",
-              letterSpacing: 2,
+              letterSpacing: 3,
             }}
           >
             <div
               style={{
-                width: 13,
-                height: 13,
+                width: 11,
+                height: 11,
                 borderRadius: 20,
                 backgroundColor: "#D6AD55",
               }}
@@ -69,114 +73,140 @@ export default async function Image({
             FAJARPORTFOLIO.MY.ID
           </div>
 
-          <div
-            style={{
-              fontSize: 17,
-              color: "#A99A7E",
-              letterSpacing: 4,
-            }}
-          >
-            PORTFOLIO 2026
-          </div>
-        </div>
-
-        {/* Main content */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 21,
-              color: "#D6AD55",
-              letterSpacing: 6,
-              marginBottom: 22,
-            }}
-          >
-            {tagline}
-          </div>
-
-          <div
-            style={{
-              fontSize: 76,
-              fontWeight: 700,
-              lineHeight: 1.1,
-              letterSpacing: -2,
-              color: "#F5E8C8",
-            }}
-          >
-            Fajar Ferdiansyah
-          </div>
-
-          <div
-            style={{
-              marginTop: 16,
-              fontSize: 38,
-              fontWeight: 500,
-              color: "#D6AD55",
-            }}
-          >
-            Full Stack Web Developer
-          </div>
-
-          <div
-            style={{
-              marginTop: 22,
-              fontSize: 23,
-              color: "#B8AD9B",
-              maxWidth: 850,
-              lineHeight: 1.5,
-            }}
-          >
-            {description}
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid #57452C",
-            paddingTop: 22,
-          }}
-        >
+          {/* MAIN TEXT */}
           <div
             style={{
               display: "flex",
-              gap: 12,
+              flexDirection: "column",
             }}
           >
-            {techs.map((tech) => (
-              <div
-                key={tech}
-                style={{
-                  display: "flex",
-                  padding: "10px 17px",
-                  borderRadius: 30,
-                  fontSize: 18,
-                  color: "#E8DCC4",
-                  border: "1px solid #705B38",
-                  backgroundColor: "#17120C",
-                }}
-              >
-                {tech}
-              </div>
-            ))}
+            <div
+              style={{
+                fontSize: 17,
+                color: "#D6AD55",
+                letterSpacing: 4,
+                marginBottom: 20,
+              }}
+            >
+              CREATING DIGITAL EXPERIENCES
+            </div>
+
+            <div
+              style={{
+                fontSize: 55,
+                fontWeight: 700,
+                lineHeight: 1.15,
+                color: "#F5E8C8",
+              }}
+            >
+              Fajar
+              <br />
+              Ferdiansyah
+            </div>
+
+            <div
+              style={{
+                fontSize: 27,
+                color: "#D6AD55",
+                marginTop: 17,
+                fontWeight: 500,
+              }}
+            >
+              Full Stack Web Developer
+            </div>
+
+            <div
+              style={{
+                fontSize: 19,
+                color: "#B8AD9B",
+                marginTop: 20,
+                lineHeight: 1.5,
+                maxWidth: 610,
+              }}
+            >
+              {description}
+            </div>
           </div>
 
+          {/* TECHNOLOGIES */}
           <div
             style={{
-              fontSize: 17,
-              color: "#D6AD55",
-              letterSpacing: 2,
+              display: "flex",
+              flexDirection: "column",
+              gap: 15,
             }}
           >
-            EXPLORE MY WORK →
+            <div
+              style={{
+                display: "flex",
+                height: 1,
+                backgroundColor: "#57452C",
+                width: "100%",
+              }}
+            />
+
+            <div
+              style={{
+                display: "flex",
+                gap: 9,
+                flexWrap: "wrap",
+              }}
+            >
+              {techs.map((tech) => (
+                <div
+                  key={tech}
+                  style={{
+                    display: "flex",
+                    padding: "8px 12px",
+                    borderRadius: 20,
+                    fontSize: 14,
+                    color: "#E8DCC4",
+                    border: "1px solid #705B38",
+                    backgroundColor: "#17120C",
+                  }}
+                >
+                  {tech}
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
+
+        {/* RIGHT PHOTO */}
+        <div
+          style={{
+            width: "35%",
+            height: "100%",
+            display: "flex",
+            position: "relative",
+            overflow: "hidden",
+            backgroundColor: "#211A12",
+          }}
+        >
+          <img
+            src={photoUrl}
+            width={420}
+            height={630}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center top",
+            }}
+          />
+
+          {/* GOLD BORDER */}
+          <div
+            style={{
+              position: "absolute",
+              top: 22,
+              right: 22,
+              bottom: 22,
+              left: 22,
+              border: "1px solid #D6AD55",
+              opacity: 0.65,
+            }}
+          />
         </div>
       </div>
     ),
