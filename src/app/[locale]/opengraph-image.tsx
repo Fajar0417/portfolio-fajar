@@ -1,5 +1,9 @@
 
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+export const runtime = "nodejs";
 
 export const alt = "Fajar Ferdiansyah | Full Stack Web Developer";
 export const size = {
@@ -22,8 +26,13 @@ export default async function Image({
 
   const techs = ["Next.js", "Laravel", "TypeScript", "Tailwind CSS"];
 
-  const photoUrl =
-    "https://www.fajarportfolio.my.id/fajar-profile.jpg";
+  // Membaca foto langsung dari folder public
+  const photoBase64 = await readFile(
+    join(process.cwd(), "public", "fajar-profile.jpeg"),
+    "base64"
+  );
+
+  const photoSrc = `data:image/jpeg;base64,${photoBase64}`;
 
   return new ImageResponse(
     (
@@ -184,7 +193,7 @@ export default async function Image({
           }}
         >
           <img
-            src={photoUrl}
+            src={photoSrc}
             width={420}
             height={630}
             style={{
