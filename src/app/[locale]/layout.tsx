@@ -62,18 +62,30 @@ export async function generateMetadata({
       "Next.js",
       "Laravel",
     ],
-    openGraph: {
-      title: "Fajar Ferdiansyah | Full Stack Web Developer",
-      description,
-      url: `${baseUrl}/${locale}`,
-      siteName: "Fajar Ferdiansyah",
-      type: "website",
+    
+openGraph: {
+  title: "Fajar Ferdiansyah | Full Stack Web Developer",
+  description,
+  url: `${baseUrl}/${locale}`,
+  siteName: "Fajar Portfolio",
+  locale: locale === "en" ? "en_US" : "id_ID",
+  type: "website",
+  images: [
+    {
+      url: `/${locale}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: "Fajar Ferdiansyah | Full Stack Web Developer",
     },
-    twitter: {
-      card: "summary_large_image",
-      title: "Fajar Ferdiansyah | Full Stack Web Developer",
-      description,
-    },
+  ],
+},
+twitter: {
+  card: "summary_large_image",
+  title: "Fajar Ferdiansyah | Full Stack Web Developer",
+  description,
+  images: [`/${locale}/opengraph-image`],
+},
+
   };
 }
 
