@@ -1,16 +1,20 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Figtree, Sora } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
-// ⚠️ Ubah import ThemeProvider ke provider lokal buatan kita
-import { ThemeProvider } from "@/components/providers/theme-provider"; 
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import SessionProvider from "@/components/providers/session-provider";
-import "./globals.css";
-
 import { SidebarMenu } from "@/components/layout/sidebar-menu";
 import { DesktopSidebar } from "@/components/layout/desktop-sidebar";
+
+import "./globals.css";
+
+// ========================================
+// FONTS
+// ========================================
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -33,7 +37,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const baseUrl = "https://fajarportfolio.my.id";
+// ========================================
+// WEBSITE CONFIGURATION
+// ========================================
+
+const baseUrl = "https://www.fajarportfolio.my.id";
+
+const websiteTitle = "Fajar Ferdiansyah | Full Stack Web Developer";
+
+const getDescription = (locale: string) => {
+  return locale === "en"
+    ? "Portfolio of Fajar Ferdiansyah, a Full Stack Web Developer from Ciamis, Indonesia. Exploring modern web development with Next.js, Laravel, TypeScript, and Tailwind CSS."
+    : "Portofolio Fajar Ferdiansyah, Full Stack Web Developer asal Ciamis, Indonesia. Mengembangkan website dan aplikasi modern menggunakan Next.js, Laravel, TypeScript, dan Tailwind CSS.";
+};
+
+// ========================================
+// SEO & SOCIAL MEDIA METADATA
+// ========================================
 
 export async function generateMetadata({
   params,
@@ -42,56 +62,110 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
-  const description =
-    locale === "en"
-      ? "Portfolio of Fajar Ferdiansyah, a Full Stack Web Developer from Ciamis, Indonesia, working with Next.js, Laravel, TypeScript, and Tailwind CSS."
-      : "Portofolio Fajar Ferdiansyah, Full Stack Web Developer asal Ciamis, Indonesia, dengan keahlian Next.js, Laravel, TypeScript, dan Tailwind CSS.";
+  const description = getDescription(locale);
+
+  const ogImage = `${baseUrl}/${locale}/opengraph-image`;
+
+  const title = websiteTitle;
 
   return {
     metadataBase: new URL(baseUrl),
+
     title: {
-      default: "Fajar Ferdiansyah | Full Stack Web Developer",
+      default: title,
       template: "%s | Fajar Ferdiansyah",
     },
+
     description,
+
+    applicationName: "Fajar Portfolio",
+
+    authors: [
+      {
+        name: "Fajar Ferdiansyah",
+        url: baseUrl,
+      },
+    ],
+
+    creator: "Fajar Ferdiansyah",
+
+    publisher: "Fajar Ferdiansyah",
+
     keywords: [
       "Fajar Ferdiansyah",
       "Fajar Portfolio",
       "Full Stack Web Developer",
       "Web Developer Ciamis",
-      "Next.js",
-      "Laravel",
+      "Frontend Developer",
+      "Backend Developer",
+      "Next.js Developer",
+      "Laravel Developer",
+      "TypeScript",
+      "Tailwind CSS",
     ],
-    
-openGraph: {
-  title: "Fajar Ferdiansyah | Full Stack Web Developer",
-  description,
-  url: `${baseUrl}/${locale}`,
-  siteName: "Fajar Portfolio",
-  locale: locale === "en" ? "en_US" : "id_ID",
-  type: "website",
-  images: [
-    {
-      url: `/${locale}/opengraph-image`,
-      width: 1200,
-      height: 630,
-      alt: "Fajar Ferdiansyah | Full Stack Web Developer",
-    },
-  ],
-},
-twitter: {
-  card: "summary_large_image",
-  title: "Fajar Ferdiansyah | Full Stack Web Developer",
-  description,
-  images: [`/${locale}/opengraph-image`],
-},
 
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        id: "/id",
+        en: "/en",
+      },
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+
+    openGraph: {
+      title,
+      description,
+      url: `${baseUrl}/${locale}`,
+      siteName: "Fajar Portfolio",
+      locale: locale === "en" ? "en_US" : "id_ID",
+      type: "website",
+
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: "Fajar Ferdiansyah - Full Stack Web Developer",
+          type: "image/png",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+      creator: "@Zars0417",
+    },
   };
 }
 
+// ========================================
+// STATIC LOCALES
+// ========================================
+
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return routing.locales.map((locale) => ({
+    locale,
+  }));
 }
+
+// ========================================
+// ROOT LAYOUT
+// ========================================
 
 export default async function LocaleLayout({
   children,
@@ -109,7 +183,13 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
-        className={`${figtree.variable} ${sora.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`
+          ${figtree.variable}
+          ${sora.variable}
+          ${geistSans.variable}
+          ${geistMono.variable}
+          font-sans antialiased
+        `}
       >
         <SessionProvider>
           <NextIntlClientProvider>
@@ -118,11 +198,11 @@ export default async function LocaleLayout({
               defaultTheme="dark"
               enableSystem={false}
             >
-              {/* ========== MOBILE ========== */}
+              {/* MOBILE LAYOUT */}
               <div className="lg:hidden">
-                <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
+                <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
                   <div className="flex items-center justify-between px-6 py-4">
-                    <span className="text-lg font-semibold">
+                    <span className="font-heading text-lg font-semibold tracking-tight">
                       Fajar Ferdiansyah
                     </span>
 
@@ -133,11 +213,13 @@ export default async function LocaleLayout({
                 <main>{children}</main>
               </div>
 
-              {/* ========== DESKTOP ========== */}
-              <div className="hidden lg:grid lg:grid-cols-[300px_1fr] min-h-screen">
+              {/* DESKTOP LAYOUT */}
+              <div className="hidden min-h-screen lg:grid lg:grid-cols-[300px_1fr]">
                 <DesktopSidebar />
 
-                <main className="overflow-y-auto">{children}</main>
+                <main className="overflow-y-auto">
+                  {children}
+                </main>
               </div>
             </ThemeProvider>
           </NextIntlClientProvider>

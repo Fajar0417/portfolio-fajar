@@ -5,11 +5,14 @@ import { join } from "node:path";
 
 export const runtime = "nodejs";
 
-export const alt = "Fajar Ferdiansyah | Full Stack Web Developer";
+export const alt =
+  "Fajar Ferdiansyah | Full Stack Web Developer";
+
 export const size = {
   width: 1200,
   height: 630,
 };
+
 export const contentType = "image/png";
 
 export default async function Image({
@@ -19,20 +22,37 @@ export default async function Image({
 }) {
   const { locale } = await params;
 
-  const description =
-    locale === "en"
-      ? "Building modern websites and applications with creativity and technology."
-      : "Membangun website dan aplikasi modern dengan kreativitas dan teknologi.";
+  // ========================================
+  // CONTENT
+  // ========================================
 
-  const techs = ["Next.js", "Laravel", "TypeScript", "Tailwind CSS"];
+  const isEnglish = locale === "en";
 
-  // Membaca foto langsung dari folder public
+  const description = isEnglish
+    ? "Building modern websites and digital solutions through creativity, technology, and innovation."
+    : "Membangun website dan solusi digital modern melalui kreativitas, teknologi, dan inovasi.";
+
+  const techs = [
+    "NEXT.JS",
+    "LARAVEL",
+    "TYPESCRIPT",
+    "TAILWIND CSS",
+  ];
+
+  // ========================================
+  // PROFILE IMAGE
+  // ========================================
+
   const photoBase64 = await readFile(
     join(process.cwd(), "public", "fajar-profile.jpeg"),
     "base64"
   );
 
   const photoSrc = `data:image/jpeg;base64,${photoBase64}`;
+
+  // ========================================
+  // IMAGE GENERATION
+  // ========================================
 
   return new ImageResponse(
     (
@@ -42,22 +62,49 @@ export default async function Image({
           height: "100%",
           display: "flex",
           flexDirection: "row",
-          backgroundColor: "#0B0907",
-          backgroundImage:
-            "linear-gradient(115deg, #0B0907 55%, #241B0C 100%)",
-          color: "#F5E8C8",
           position: "relative",
+          overflow: "hidden",
+          backgroundColor: "#090909",
+          color: "#F5EBD5",
         }}
       >
+        {/* BACKGROUND DECORATION */}
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            right: 0,
+            width: 650,
+            height: 630,
+            display: "flex",
+            backgroundImage:
+              "linear-gradient(135deg, #17120B 0%, #0D0C0A 75%)",
+            opacity: 0.9,
+          }}
+        />
+
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: 8,
+            height: 630,
+            display: "flex",
+            backgroundColor: "#C8A45D",
+          }}
+        />
+
         {/* LEFT CONTENT */}
         <div
           style={{
-            width: "65%",
-            height: "100%",
+            width: 770,
+            height: 630,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            padding: "58px 35px 48px 65px",
+            padding: "54px 30px 45px 66px",
+            position: "relative",
           }}
         >
           {/* BRAND */}
@@ -65,99 +112,160 @@ export default async function Image({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 12,
-              fontSize: 20,
-              color: "#D6AD55",
-              letterSpacing: 3,
+              gap: 13,
             }}
           >
             <div
               style={{
-                width: 11,
-                height: 11,
-                borderRadius: 20,
-                backgroundColor: "#D6AD55",
+                width: 35,
+                height: 35,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                border: "1px solid #C8A45D",
+                borderRadius: 8,
+                color: "#D9B66E",
+                fontSize: 17,
+                fontWeight: 700,
               }}
-            />
-            FAJARPORTFOLIO.MY.ID
+            >
+              F.
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <div
+                style={{
+                  color: "#F5EBD5",
+                  fontSize: 16,
+                  fontWeight: 700,
+                  letterSpacing: 2,
+                }}
+              >
+                FAJAR PORTFOLIO
+              </div>
+
+              <div
+                style={{
+                  color: "#94856D",
+                  fontSize: 10,
+                  letterSpacing: 3,
+                  marginTop: 4,
+                }}
+              >
+                PERSONAL DIGITAL SPACE
+              </div>
+            </div>
           </div>
 
-          {/* MAIN TEXT */}
+          {/* MAIN CONTENT */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
+              marginTop: 12,
             }}
           >
             <div
               style={{
-                fontSize: 17,
-                color: "#D6AD55",
-                letterSpacing: 4,
-                marginBottom: 20,
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                marginBottom: 23,
               }}
             >
-              CREATING DIGITAL EXPERIENCES
+              <div
+                style={{
+                  width: 35,
+                  height: 1,
+                  display: "flex",
+                  backgroundColor: "#C8A45D",
+                }}
+              />
+
+              <div
+                style={{
+                  color: "#D9B66E",
+                  fontSize: 15,
+                  letterSpacing: 4,
+                  fontWeight: 600,
+                }}
+              >
+                CREATING DIGITAL EXPERIENCES
+              </div>
             </div>
 
-           <div
-  style={{
-    display: "flex",
-    flexDirection: "column",
-    fontSize: 55,
-    fontWeight: 700,
-    lineHeight: 1.15,
-    color: "#F5E8C8",
-  }}
->
-  <div>Fajar</div>
-  <div>Ferdiansyah</div>
-</div>
-
+            {/* NAME */}
             <div
               style={{
-                fontSize: 27,
-                color: "#D6AD55",
-                marginTop: 17,
-                fontWeight: 500,
+                display: "flex",
+                flexDirection: "column",
+                color: "#F5EBD5",
+                fontSize: 65,
+                fontWeight: 700,
+                letterSpacing: -2,
+                lineHeight: 1.08,
+              }}
+            >
+              <div>Fajar</div>
+              <div>Ferdiansyah<span style={{ color: "#C8A45D" }}>.</span></div>
+            </div>
+
+            {/* ROLE */}
+            <div
+              style={{
+                display: "flex",
+                marginTop: 22,
+                color: "#D9B66E",
+                fontSize: 23,
+                fontWeight: 600,
+                letterSpacing: 0.5,
               }}
             >
               Full Stack Web Developer
             </div>
 
+            {/* DESCRIPTION */}
             <div
               style={{
-                fontSize: 19,
-                color: "#B8AD9B",
-                marginTop: 20,
-                lineHeight: 1.5,
-                maxWidth: 610,
+                display: "flex",
+                maxWidth: 590,
+                marginTop: 17,
+                color: "#B5AA97",
+                fontSize: 17,
+                lineHeight: 1.6,
               }}
             >
               {description}
             </div>
           </div>
 
-          {/* TECHNOLOGIES */}
+          {/* FOOTER */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: 15,
+              gap: 17,
             }}
           >
             <div
               style={{
-                display: "flex",
-                height: 1,
-                backgroundColor: "#57452C",
                 width: "100%",
+                height: 1,
+                display: "flex",
+                backgroundColor: "#51432C",
               }}
             />
 
+            {/* TECHNOLOGIES */}
             <div
               style={{
                 display: "flex",
+                alignItems: "center",
                 gap: 9,
                 flexWrap: "wrap",
               }}
@@ -168,34 +276,66 @@ export default async function Image({
                   style={{
                     display: "flex",
                     padding: "8px 12px",
-                    borderRadius: 20,
-                    fontSize: 14,
-                    color: "#E8DCC4",
-                    border: "1px solid #705B38",
-                    backgroundColor: "#17120C",
+                    borderRadius: 5,
+                    border: "1px solid #675432",
+                    backgroundColor: "#17140F",
+                    color: "#E8D8B8",
+                    fontSize: 11,
+                    fontWeight: 600,
+                    letterSpacing: 1,
                   }}
                 >
                   {tech}
                 </div>
               ))}
             </div>
+
+            {/* WEBSITE */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <div
+                style={{
+                  color: "#D9B66E",
+                  fontSize: 14,
+                  letterSpacing: 1,
+                }}
+              >
+                WWW.FAJARPORTFOLIO.MY.ID
+              </div>
+
+              <div
+                style={{
+                  color: "#81745E",
+                  fontSize: 12,
+                }}
+              >
+                PORTFOLIO — 2026
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* RIGHT PHOTO */}
+        {/* RIGHT PHOTO SECTION */}
         <div
           style={{
-            width: "35%",
-            height: "100%",
+            width: 430,
+            height: 630,
             display: "flex",
             position: "relative",
-            overflow: "hidden",
-            backgroundColor: "#211A12",
+            justifyContent: "center",
+            alignItems: "center",
+            backgroundColor: "#17130D",
           }}
         >
+          {/* PHOTO */}
           <img
             src={photoSrc}
-            width={420}
+            width={430}
             height={630}
             style={{
               width: "100%",
@@ -205,21 +345,86 @@ export default async function Image({
             }}
           />
 
-          {/* GOLD BORDER */}
+          {/* PHOTO OVERLAY */}
           <div
             style={{
               position: "absolute",
-              top: 22,
-              right: 22,
-              bottom: 22,
-              left: 22,
-              border: "1px solid #D6AD55",
-              opacity: 0.65,
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              display: "flex",
+              backgroundImage:
+                "linear-gradient(90deg, rgba(9,9,9,0.25), transparent 55%), linear-gradient(0deg, rgba(9,9,9,0.3), transparent 35%)",
             }}
           />
+
+          {/* GOLD FRAME */}
+          <div
+            style={{
+              position: "absolute",
+              top: 25,
+              right: 25,
+              bottom: 25,
+              left: 25,
+              display: "flex",
+              border: "1px solid #D9B66E",
+              opacity: 0.75,
+            }}
+          />
+
+          {/* TOP LABEL */}
+          <div
+            style={{
+              position: "absolute",
+              top: 42,
+              right: 43,
+              display: "flex",
+              color: "#F5EBD5",
+              fontSize: 10,
+              letterSpacing: 3,
+              fontWeight: 600,
+            }}
+          >
+            EST. 2025
+          </div>
+
+          {/* BOTTOM LABEL */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 42,
+              left: 43,
+              display: "flex",
+              flexDirection: "column",
+              color: "#F5EBD5",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 11,
+                letterSpacing: 3,
+                color: "#D9B66E",
+              }}
+            >
+              DEVELOPER & CREATOR
+            </div>
+
+            <div
+              style={{
+                marginTop: 7,
+                fontSize: 18,
+                fontWeight: 600,
+              }}
+            >
+              Fajar Ferdiansyah
+            </div>
+          </div>
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+    }
   );
 }
