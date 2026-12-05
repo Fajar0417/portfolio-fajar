@@ -108,16 +108,7 @@ export async function generateMetadata({
       "Tailwind CSS",
     ],
 
-    alternates: {
-      canonical: `/${locale}`,
-
-      languages: {
-        id: "/id",
-        en: "/en",
-        "x-default": "/id",
-      },
-    },
-
+   
     robots: {
       index: true,
       follow: true,

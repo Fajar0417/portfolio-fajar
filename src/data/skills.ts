@@ -83,12 +83,12 @@ export const skills: Skill[] = [
     icon: SiTypescript,
     iconColor: "#3178C6",
   },
-  {
-    name: "TailwindCSS",
-    categories: ["Utama", "Frontend"],
-    icon: SiTailwindcss,
-    iconColor: "#06B6D4",
-  },
+ {
+  name: "Tailwind CSS",
+  categories: ["Utama", "Frontend"],
+  icon: SiTailwindcss,
+  iconColor: "#06B6D4",
+},
   {
     name: "Shadcn UI",
     categories: ["Utama", "Frontend"],
@@ -255,18 +255,18 @@ export const skills: Skill[] = [
   },
 
   // --- TOOLS (Pindahan dari Utama & Data Lama) ---
-  {
-    name: "Github",
-    categories: ["Tools"],
-    icon: FaGithub,
-    iconColor: "#FFFFFF",
-  },
-  {
-    name: "Npm",
-    categories: ["Tools"],
-    icon: FaNpm,
-    iconColor: "#CB3837",
-  },
+{
+  name: "GitHub",
+  categories: ["Tools"],
+  icon: FaGithub,
+  iconColor: "#FFFFFF",
+},
+{
+  name: "npm",
+  categories: ["Tools"],
+  icon: FaNpm,
+  iconColor: "#CB3837",
+},
   {
     name: "Docker",
     categories: ["Tools"],

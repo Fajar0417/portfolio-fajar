@@ -444,26 +444,31 @@
       "error": "Gagal mengirim pesan. Silakan coba lagi atau hubungi saya melalui email."
     }
   },
-  "myCreations": {
-    "badge": "Karya Kreatif",
-    "title": "Karya Saya",
-    "description": "Beberapa hasil karya yang pernah saya buat, mulai dari desain, branding, fotografi hingga video editing.",
-    "view": "Lihat",
-    "items": {
-      "webdev": {
-        "title": "Pengembangan Web",
-        "category": "Pengembangan Web"
-      },
-      "photography": {
-        "title": "Fotografi & Videografi",
-        "category": "Fotografi"
-      },
-      "design": {
-        "title": "Desain Grafis",
-        "category": "Desain"
-      }
+ 
+"myCreations": {
+  "badge": "Karya Kreatif",
+  "title": "Karya dan Proyek Saya",
+  "description": "Kumpulan karya dan proyek yang saya kerjakan, mulai dari pengembangan website, desain grafis, branding, hingga fotografi dan videografi.",
+  "view": "Lihat Karya",
+  "items": {
+    "webdev": {
+      "title": "Pengembangan Web",
+      "category": "Web Development",
+      "description": "Berbagai proyek pengembangan website modern dan responsif, mulai dari website personal, aplikasi web, hingga sistem informasi dengan teknologi frontend dan backend."
+    },
+    "photography": {
+      "title": "Fotografi & Videografi",
+      "category": "Photography & Videography",
+      "description": "Dokumentasi berbagai momen melalui fotografi dan videografi, dengan perhatian pada komposisi, pencahayaan, visual storytelling, dan proses editing."
+    },
+    "design": {
+      "title": "Desain Grafis",
+      "category": "Graphic Design",
+      "description": "Karya desain grafis untuk kebutuhan visual dan komunikasi, termasuk desain konten media sosial, branding, poster, dan berbagai media promosi."
     }
-  },
+  }
+},
+
   "links": {
     "role": "Insinyur Perangkat Lunak",
     "location": "Ciamis, Indonesia",

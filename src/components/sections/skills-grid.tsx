@@ -43,15 +43,22 @@ export function SkillsGrid() {
       : skills.filter((s) => s.categories.includes(cat)).length;
 
   return (
-    <section className="max-w-6xl mx-auto px-6 pb-16">
+   <section
+  id="skills"
+  aria-labelledby="skills-heading"
+  className="max-w-6xl mx-auto px-6 pb-16"
+>
       <div className="mb-10">
         <span className="inline-flex items-center rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-1 text-sm font-medium text-yellow-500">
           Tech Stack
         </span>
 
-        <h2 className="mt-4 text-3xl font-bold tracking-tight">
-          {"</> " + t("title")}
-        </h2>
+       <h2
+  id="skills-heading"
+  className="mt-4 text-3xl font-bold tracking-tight"
+>
+  {"</> " + t("title")}
+</h2>
 
         <p className=" mt-4 max-w-2xl text-muted-foreground leading-7">
           {t("description")}
@@ -72,19 +79,22 @@ export function SkillsGrid() {
           const isActive = active === value;
 
           return (
-            <button
-              key={value}
-              onClick={() => setActive(value)}
-              className="
-                relative
-                overflow-hidden
-                rounded-full
-                border
-                border-white/15
-                hover:border-white/30
-                transition-colors
-              "
-            >
+          <button
+  key={value}
+  type="button"
+  onClick={() => setActive(value)}
+  aria-pressed={isActive}
+  aria-label={`${t(`tabs.${tabLabelKeys[value]}`)} (${countByCategory(value)} technologies)`}
+  className="
+    relative
+    overflow-hidden
+    rounded-full
+    border
+    border-white/15
+    hover:border-white/30
+    transition-colors
+  "
+>
               {isActive && (
                 <motion.div
                   layoutId="active-tab"

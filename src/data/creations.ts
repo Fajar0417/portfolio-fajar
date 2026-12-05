@@ -6,20 +6,27 @@ export const creations = [
     image: "/images/creations/webdev.png",
     tech: ["Next.js", "TypeScript", "Supabase"],
     href: "#",
+    description:
+      "Berbagai karya pengembangan website dan aplikasi web modern dengan fokus pada performa, responsivitas, dan pengalaman pengguna.",
   },
   {
     id: "photography",
     image: "/images/creations/fotograpi.jpeg",
     tech: ["Lightroom"],
     href: "#",
+    description:
+      "Karya fotografi yang mengabadikan berbagai momen dengan memperhatikan komposisi, pencahayaan, dan proses pengolahan visual.",
   },
   {
     id: "design",
     image: "/images/creations/design.jpeg",
     tech: ["Premiere Pro", "After Effects", "Canva"],
     href: "#",
+    description:
+      "Karya kreatif berupa desain grafis dan konten visual untuk kebutuhan branding, publikasi, dan media digital.",
   },
 ];
+
 
 export interface CreationVideo {
   id: string;
